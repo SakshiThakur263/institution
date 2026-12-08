@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #111827;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+:root {
+  --brand-pink: #E11D74;
+  --brand-pink-hover: #BE185D;
+  --brand-blush: #FDEBF3;
+  --brand-teal: #0097A7;
+  --brand-teal-dark: #007A88;
+}
+
+@keyframes motionFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes motionBubblePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.motion-float {
+  animation: motionFloat 3.6s ease-in-out infinite;
+}
+
+.motion-bubble-pulse {
+  animation: motionBubblePulse 2.4s ease-in-out infinite;
+}
