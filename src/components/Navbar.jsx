@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { GraduationCap, PhoneCall, Menu, X, Sparkles, UserPlus } from 'lucide-react';
 import { INSTITUTE } from '../data/instituteData';
 
 export default function Navbar({ onOpenDemo, onOpenFaculty }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navLinks = [
     { label: 'Learning Modes', href: '#modes' },
@@ -16,12 +23,19 @@ export default function Navbar({ onOpenDemo, onOpenFaculty }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-pink-100 bg-white/95 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-pink-100 bg-white/90 shadow-md shadow-pink-950/5 backdrop-blur-md'
+          : 'border-b border-pink-100/70 bg-white/95 backdrop-blur'
+      }`}
+    >
       {/* Top Info Strip in Brand Teal */}
-      <div className="bg-[#008391] text-white text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
+      <div className="bg-gradient-to-r from-[#007A88] via-[#0097A7] to-[#008391] text-white text-xs">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 font-semibold text-white">
+              <span className="h-2 w-2 rounded-full bg-pink-300 animate-pulse" />
               <Sparkles className="h-3 w-3 text-pink-200" /> Free Demo Class Available
             </span>
             <span className="hidden sm:inline text-teal-100/70">|</span>
@@ -47,9 +61,9 @@ export default function Navbar({ onOpenDemo, onOpenFaculty }) {
       </div>
 
       {/* Main Nav */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0097A7] to-[#006978] text-white shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#top" className="group flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0097A7] to-[#006978] text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
             <GraduationCap className="h-6 w-6" />
           </div>
           <div>
@@ -65,7 +79,7 @@ export default function Navbar({ onOpenDemo, onOpenFaculty }) {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-700 hover:text-[#E11D74] transition"
+              className="relative text-sm font-medium text-slate-700 hover:text-[#E11D74] transition after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-[#E11D74] after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </a>
@@ -75,13 +89,13 @@ export default function Navbar({ onOpenDemo, onOpenFaculty }) {
         <div className="hidden lg:flex items-center gap-3">
           <button
             onClick={onOpenFaculty}
-            className="rounded-xl border border-teal-200 bg-teal-50/50 px-4 py-2 text-sm font-semibold text-[#007A88] hover:border-[#0097A7] hover:bg-teal-50 transition cursor-pointer"
+            className="rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-2 text-sm font-semibold text-[#007A88] hover:border-[#0097A7] hover:bg-teal-50 transition cursor-pointer"
           >
             Become a Tutor
           </button>
           <button
             onClick={() => onOpenDemo()}
-            className="rounded-xl bg-[#E11D74] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-pink-500/20 hover:bg-[#BE185D] transition cursor-pointer"
+            className="btn-shimmer rounded-xl bg-[#E11D74] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-pink-500/25 hover:bg-[#BE185D] transition cursor-pointer"
           >
             Book Free Demo
           </button>

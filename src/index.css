@@ -5,6 +5,7 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
     color: #111827;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -25,7 +26,16 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes motionFloatSlow {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(10px, -12px) scale(1.04);
   }
 }
 
@@ -38,10 +48,89 @@
   }
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 .motion-float {
   animation: motionFloat 3.6s ease-in-out infinite;
 }
 
+.motion-float-slow {
+  animation: motionFloatSlow 7s ease-in-out infinite;
+}
+
 .motion-bubble-pulse {
   animation: motionBubblePulse 2.4s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  animation: shimmerSweep 3.5s ease-in-out infinite;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
 }
