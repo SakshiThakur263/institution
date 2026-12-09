@@ -4,12 +4,13 @@
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
-    color: #111827;
+    color: #0f172a;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Raleway', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -19,6 +20,7 @@
   --brand-blush: #FDEBF3;
   --brand-teal: #0097A7;
   --brand-teal-dark: #007A88;
+  --brand-obsidian: #090D16;
 }
 
 @keyframes motionFloat {
@@ -35,7 +37,7 @@
     transform: translate(0px, 0px) scale(1);
   }
   50% {
-    transform: translate(10px, -12px) scale(1.04);
+    transform: translate(12px, -14px) scale(1.06);
   }
 }
 
@@ -72,11 +74,11 @@
     opacity: 0.7;
   }
   70% {
-    transform: scale(1.35);
+    transform: scale(1.38);
     opacity: 0;
   }
   100% {
-    transform: scale(1.35);
+    transform: scale(1.38);
     opacity: 0;
   }
 }
@@ -86,7 +88,7 @@
 }
 
 .motion-float-slow {
-  animation: motionFloatSlow 7s ease-in-out infinite;
+  animation: motionFloatSlow 8s ease-in-out infinite;
 }
 
 .motion-bubble-pulse {
@@ -96,7 +98,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -133,4 +135,11 @@
   background: inherit;
   animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   z-index: -1;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
