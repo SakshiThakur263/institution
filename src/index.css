@@ -4,23 +4,24 @@
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
-    color: #0f172a;
+    color: #1e293b;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, .font-heading {
-    font-family: 'Plus Jakarta Sans', 'Raleway', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
   }
 }
 
 :root {
-  --brand-pink: #E11D74;
-  --brand-pink-hover: #BE185D;
-  --brand-blush: #FDEBF3;
-  --brand-teal: #0097A7;
-  --brand-teal-dark: #007A88;
-  --brand-obsidian: #090D16;
+  --navy: #0B2241;
+  --navy-deep: #071830;
+  --navy-mid: #13325C;
+  --gold: #D4942A;
+  --gold-light: #E7AE48;
+  --gold-hover: #BA7D1A;
+  --ivory: #F8FAFC;
 }
 
 @keyframes motionFloat {
@@ -28,34 +29,7 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes motionFloatSlow {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(12px, -14px) scale(1.06);
-  }
-}
-
-@keyframes motionBubblePulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.07);
-  }
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
+    transform: translateY(-6px);
   }
 }
 
@@ -68,41 +42,8 @@
   }
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.38);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.38);
-    opacity: 0;
-  }
-}
-
 .motion-float {
-  animation: motionFloat 3.6s ease-in-out infinite;
-}
-
-.motion-float-slow {
-  animation: motionFloatSlow 8s ease-in-out infinite;
-}
-
-.motion-bubble-pulse {
-  animation: motionBubblePulse 2.4s ease-in-out infinite;
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 30s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
+  animation: motionFloat 4s ease-in-out infinite;
 }
 
 .btn-shimmer {
@@ -120,26 +61,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.28),
     transparent
   );
   transform: translateX(-120%) skewX(-20deg);
-  animation: shimmerSweep 3.5s ease-in-out infinite;
-}
-
-.pulse-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-  z-index: -1;
-}
-
-.hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+  animation: shimmerSweep 3.8s ease-in-out infinite;
 }

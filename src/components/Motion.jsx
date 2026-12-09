@@ -38,17 +38,6 @@ function createMotionElement(Tag) {
 
     const delayMs = transition?.delay ? Math.round(transition.delay * 1000) : 0;
 
-    const isFloatingLoop =
-      animate &&
-      (Array.isArray(animate.y) || Array.isArray(animate.scale)) &&
-      transition?.repeat === Infinity;
-
-    const animClass = isFloatingLoop
-      ? Array.isArray(animate.scale)
-        ? 'motion-bubble-pulse'
-        : 'motion-float'
-      : '';
-
     const hoverClass = whileHover
       ? 'hover:-translate-y-1.5 hover:scale-[1.015] transition-all duration-300 ease-out'
       : 'transition-all duration-500 ease-out';
@@ -57,7 +46,7 @@ function createMotionElement(Tag) {
 
     const revealStyle =
       whileInView && !inView
-        ? { opacity: 0, transform: 'translateY(22px) scale(0.97)', ...style }
+        ? { opacity: 0, transform: 'translateY(22px) scale(0.98)', ...style }
         : {
             opacity: 1,
             transform: 'translateY(0px) scale(1)',
@@ -69,7 +58,7 @@ function createMotionElement(Tag) {
       <Tag
         ref={ref}
         style={revealStyle}
-        className={`${hoverClass} ${tapClass} ${animClass} ${className}`.trim()}
+        className={`${hoverClass} ${tapClass} ${className}`.trim()}
         {...rest}
       >
         {children}
@@ -89,7 +78,7 @@ export function AnimatePresence({ children }) {
 }
 
 /**
- * Interactive 3D micro-tilt + spotlight glow card for modern landing sections.
+ * Interactive micro-tilt + warm gold/navy spotlight motion card.
  */
 export function TiltMotionCard({ children, className = '', delay = 0 }) {
   const cardRef = useRef(null);
@@ -105,7 +94,7 @@ export function TiltMotionCard({ children, className = '', delay = 0 }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     observer.observe(cardRef.current);
     return () => observer.disconnect();
@@ -117,8 +106,8 @@ export function TiltMotionCard({ children, className = '', delay = 0 }) {
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rotateX: (0.5 - y) * 6,
-      rotateY: (x - 0.5) * 6,
+      rotateX: (0.5 - y) * 5,
+      rotateY: (x - 0.5) * 5,
       glowX: Math.round(x * 100),
       glowY: Math.round(y * 100),
       hovered: true,
@@ -138,21 +127,20 @@ export function TiltMotionCard({ children, className = '', delay = 0 }) {
         opacity: inView ? 1 : 0,
         transform: inView
           ? `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) translateY(${
-              tilt.hovered ? '-6px' : '0px'
+              tilt.hovered ? '-5px' : '0px'
             })`
-          : 'perspective(900px) translateY(24px) scale(0.97)',
+          : 'perspective(900px) translateY(22px) scale(0.98)',
         transition: tilt.hovered
           ? 'transform 120ms ease-out, box-shadow 250ms ease-out'
           : `opacity 550ms ease-out ${delay}ms, transform 550ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, box-shadow 250ms ease-out`,
       }}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Subtle Cursor Spotlight */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: tilt.hovered ? 1 : 0,
-          background: `radial-gradient(360px circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(225, 29, 116, 0.08), rgba(0, 151, 167, 0.05) 40%, transparent 70%)`,
+          background: `radial-gradient(340px circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(212, 148, 42, 0.11), rgba(11, 34, 65, 0.04) 45%, transparent 72%)`,
         }}
       />
       <div className="relative z-10 flex h-full flex-col justify-between">{children}</div>
@@ -161,7 +149,7 @@ export function TiltMotionCard({ children, className = '', delay = 0 }) {
 }
 
 /**
- * Smooth animated counter when scrolled into view (supports formats like "14,500+", "97.4%", "20+ Cities").
+ * Smooth animated counter when scrolled into view.
  */
 export function AnimatedCounter({ value }) {
   const ref = useRef(null);
@@ -211,7 +199,7 @@ export function AnimatedCounter({ value }) {
 }
 
 /**
- * Top scroll progress indicator bar.
+ * Top scroll progress bar in Navy + Gold.
  */
 export function ScrollProgressBar() {
   const [progress, setProgress] = useState(0);
@@ -228,9 +216,9 @@ export function ScrollProgressBar() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-[#0097A7] via-[#E11D74] to-[#F472B6] transition-[width] duration-75"
+        className="h-full bg-gradient-to-r from-[#0B2241] via-[#D4942A] to-[#E7AE48] transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>

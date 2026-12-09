@@ -1,7 +1,75 @@
 import React, { useState } from 'react';
-import { Home, Laptop, Building2, Check, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
-import { COURSE_CATEGORIES, COURSES, LEARNING_MODES } from '../data/instituteData';
-import { TiltMotionCard } from './Motion';
+import {
+  Home,
+  Laptop,
+  Building2,
+  Check,
+  ArrowRight,
+  Award,
+  Users,
+  Trophy,
+  GraduationCap,
+  ShieldCheck,
+} from 'lucide-react';
+import { LEARNING_MODES } from '../data/instituteData';
+import { ProgramCardArt } from './EditorialArtwork';
+import { AnimatedCounter, TiltMotionCard } from './Motion';
+
+const SIGNATURE_PROGRAMS = [
+  {
+    id: 'early',
+    category: 'School Boards',
+    variant: 'early',
+    title: 'Foundation Years',
+    desc: 'Building strong reading, math fluency & joyful study habits.',
+    tag: 'LKG – Class 5',
+    goal: 'LKG – Class 5 Foundation',
+  },
+  {
+    id: 'primary',
+    category: 'School Boards',
+    variant: 'primary',
+    title: 'Middle School',
+    desc: 'Conceptual clarity across Maths, Science, English & Reasoning.',
+    tag: 'Classes 6 – 8',
+    goal: 'Class 6 – 8 (CBSE / ICSE / IB)',
+  },
+  {
+    id: 'middle',
+    category: 'School Boards',
+    variant: 'middle',
+    title: 'Board Excellence',
+    desc: 'NCERT + sample paper mastery for CBSE, ICSE & State Boards.',
+    tag: 'Classes 9 – 12',
+    goal: 'Class 9–10 Boards',
+  },
+  {
+    id: 'high',
+    category: 'Competitive Exams',
+    variant: 'high',
+    title: 'IIT-JEE & NEET-UG',
+    desc: 'Rank-oriented problem labs, DPPs & All-India mock tests.',
+    tag: 'Engineering & Medical',
+    goal: 'IIT-JEE (Main & Advanced)',
+  },
+  {
+    id: 'skills',
+    category: 'Skills & Olympiads',
+    variant: 'skills',
+    title: 'Skills & Placement',
+    desc: 'Olympiads, Spoken English, Python coding & GD/PI coaching.',
+    tag: 'All Age Groups',
+    goal: 'Spoken English & Placement Prep',
+  },
+];
+
+const NAVY_STATS = [
+  { icon: Building2, value: '14+', label: 'Years of Excellence' },
+  { icon: Users, value: '14,500+', label: 'Students Mentored' },
+  { icon: GraduationCap, value: '480+', label: 'Qualified Mentors' },
+  { icon: Trophy, value: '97.4%', label: 'Parent Satisfaction' },
+  { icon: ShieldCheck, value: '98%', label: 'Board & Rank Success' },
+];
 
 const modeIcons = {
   home: Home,
@@ -10,76 +78,169 @@ const modeIcons = {
 };
 
 export default function LearningAndCourses({ onOpenDemo }) {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [filter, setFilter] = useState('All');
 
-  const filteredCourses =
-    activeCategory === 'All'
-      ? COURSES
-      : COURSES.filter((course) => course.category === activeCategory);
+  const visiblePrograms =
+    filter === 'All'
+      ? SIGNATURE_PROGRAMS
+      : SIGNATURE_PROGRAMS.filter((p) => p.category === filter);
 
   return (
     <>
-      {/* Learning Modes — Luxury Light Editorial Cards */}
-      <section id="modes" className="bg-white py-16 sm:py-24">
+      {/* Discover Our Programs — 5-Card Editorial Grid */}
+      <section id="programs" className="bg-slate-50 py-16 sm:py-20 border-t border-slate-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#E11D74]">
-              <Sparkles className="h-3.5 w-3.5" /> Flexible Learning Modes
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4942A]">
+              Academics
             </span>
-            <h2 className="font-heading mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Three Tailored Ways to Excel
+            <h2 className="font-serif-display mt-2 text-3xl font-extrabold text-[#0B2241] sm:text-4xl">
+              Discover Our Programs
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Choose the classroom format that fits your family’s routine — or switch seamlessly
-              between home, center, and live online.
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+              A comprehensive coaching curriculum designed to inspire confidence and top scores at
+              every stage.
+            </p>
+
+            {/* Filter Pills */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {['All', 'School Boards', 'Competitive Exams', 'Skills & Olympiads'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setFilter(tab)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+                    filter === tab
+                      ? 'bg-[#0B2241] text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[#D4942A] hover:text-[#0B2241]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className={`mt-10 grid gap-5 sm:grid-cols-2 ${
+              visiblePrograms.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-3'
+            }`}
+          >
+            {visiblePrograms.map((prog, idx) => (
+              <TiltMotionCard
+                key={prog.id}
+                delay={idx * 70}
+                className="group rounded-xl border border-slate-200 bg-white shadow-sm hover:border-[#D4942A]/60 hover:shadow-xl"
+              >
+                <div>
+                  <div className="h-36 overflow-hidden border-b border-slate-100">
+                    <ProgramCardArt variant={prog.variant} />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-serif-display text-base font-bold text-[#0B2241] group-hover:text-[#D4942A] transition-colors">
+                      {prog.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{prog.desc}</p>
+                  </div>
+                </div>
+
+                <div className="px-4 pb-4 pt-1 flex items-center justify-between border-t border-slate-50">
+                  <span className="text-[11px] font-bold text-[#D4942A]">{prog.tag}</span>
+                  <button
+                    onClick={() => onOpenDemo({ goal: prog.goal })}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0B2241] hover:text-[#D4942A] cursor-pointer"
+                  >
+                    Demo <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              </TiltMotionCard>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => onOpenDemo()}
+              className="btn-shimmer inline-flex items-center gap-2 rounded-md bg-[#0B2241] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-[#13325C] transition cursor-pointer"
+            >
+              Book a Free Program Demo <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Full-Width Navy Stats Banner */}
+      <section className="bg-[#0B2241] py-10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+            {NAVY_STATS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.label} className="flex items-center gap-3.5">
+                  <Icon className="h-8 w-8 shrink-0 text-[#D4942A]" strokeWidth={1.5} />
+                  <div>
+                    <div className="font-serif-display text-2xl font-extrabold text-white">
+                      <AnimatedCounter value={item.value} />
+                    </div>
+                    <div className="text-xs text-slate-300">{item.label}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Learning Modes — 3 Clean Prestige Cards */}
+      <section id="modes" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4942A]">
+              Flexible Study Formats
+            </span>
+            <h2 className="font-serif-display mt-2 text-3xl font-extrabold text-[#0B2241] sm:text-4xl">
+              Learn at Home, Online, or In-Center
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+              Every student learns differently — pick the mode that fits your schedule best.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {LEARNING_MODES.map((mode, idx) => {
               const Icon = modeIcons[mode.id];
               const isFeatured = idx === 0;
               return (
                 <TiltMotionCard
                   key={mode.id}
-                  delay={idx * 100}
-                  className={`group rounded-3xl p-7 transition-shadow ${
+                  delay={idx * 90}
+                  className={`rounded-2xl p-7 transition-shadow ${
                     isFeatured
-                      ? 'border-2 border-[#E11D74]/25 bg-gradient-to-b from-[#FDEBF3]/70 via-white to-white shadow-lg shadow-pink-900/5 hover:shadow-xl'
-                      : 'border border-slate-200 bg-gradient-to-b from-slate-50/70 to-white shadow-sm hover:border-teal-300 hover:shadow-xl'
+                      ? 'border-2 border-[#D4942A]/50 bg-amber-50/30 shadow-md hover:shadow-xl'
+                      : 'border border-slate-200 bg-white shadow-sm hover:border-[#0B2241]/30 hover:shadow-xl'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${
-                          isFeatured
-                            ? 'bg-gradient-to-br from-[#E11D74] to-[#BE185D]'
-                            : 'bg-gradient-to-br from-[#0097A7] to-[#007A88]'
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${
+                          isFeatured ? 'bg-[#D4942A]' : 'bg-[#0B2241]'
                         }`}
                       >
-                        <Icon className="h-6 w-6" />
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold ${
-                          isFeatured
-                            ? 'bg-[#E11D74] text-white'
-                            : 'bg-teal-50 text-[#008391]'
-                        }`}
-                      >
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-[#0B2241]">
                         {mode.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-heading mt-5 text-xl font-extrabold text-slate-900">
+                    <h3 className="font-serif-display mt-5 text-xl font-bold text-[#0B2241]">
                       {mode.title}
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">{mode.summary}</p>
 
                     <ul className="mt-5 space-y-2.5">
                       {mode.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0097A7]" />
+                        <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D4942A]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -87,115 +248,23 @@ export default function LearningAndCourses({ onOpenDemo }) {
                   </div>
 
                   <div className="mt-6 border-t border-slate-100 pt-4">
-                    <div className="text-xs font-medium text-slate-500">
-                      Best for: <span className="text-slate-900 font-semibold">{mode.idealFor}</span>
+                    <div className="text-xs text-slate-500">
+                      Ideal for: <span className="font-semibold text-[#0B2241]">{mode.idealFor}</span>
                     </div>
                     <button
                       onClick={() => onOpenDemo({ mode: mode.title })}
-                      className={`btn-shimmer mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition cursor-pointer ${
+                      className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition cursor-pointer ${
                         isFeatured
-                          ? 'bg-[#E11D74] hover:bg-[#BE185D]'
-                          : 'bg-slate-900 hover:bg-[#0097A7]'
+                          ? 'bg-[#D4942A] hover:bg-[#BA7D1A]'
+                          : 'bg-[#0B2241] hover:bg-[#13325C]'
                       }`}
                     >
-                      Book Free {mode.title.split(' ')[0]} Demo <ArrowRight className="h-4 w-4" />
+                      Book Free Demo <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </TiltMotionCard>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Courses & Curriculum Matrix */}
-      <section id="courses" className="bg-[#FDEBF3]/55 py-16 sm:py-24 border-t border-pink-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#008391] shadow-2xs">
-                Comprehensive Curriculum
-              </span>
-              <h2 className="font-heading mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                Programs &amp; Subjects We Teach
-              </h2>
-              <p className="mt-2 text-base text-slate-600">
-                From LKG foundations and Board exams to IIT-JEE, NEET-UG, Olympiads, and Spoken
-                English.
-              </p>
-            </div>
-
-            {/* Category Pills */}
-            <div className="flex flex-wrap gap-2">
-              {COURSE_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
-                    activeCategory === category
-                      ? 'bg-[#E11D74] text-white shadow-md shadow-pink-500/20 scale-105'
-                      : 'bg-white text-slate-700 border border-pink-100 hover:border-[#0097A7] hover:text-[#007A88]'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCourses.map((course, idx) => (
-              <TiltMotionCard
-                key={course.id}
-                delay={idx * 60}
-                className="group rounded-3xl border border-pink-100 bg-white p-6 shadow-sm hover:border-teal-300 hover:shadow-xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#008391]">
-                      <BookOpen className="h-3.5 w-3.5" /> {course.category}
-                    </span>
-                    <span className="text-xs font-medium text-slate-500">{course.duration}</span>
-                  </div>
-
-                  <h3 className="font-heading mt-4 text-lg font-extrabold text-slate-900 group-hover:text-[#E11D74] transition-colors">
-                    {course.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-bold text-[#E11D74]">{course.boards}</p>
-                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                    {course.description}
-                  </p>
-
-                  <ul className="mt-4 space-y-1.5">
-                    {course.highlights.map((h) => (
-                      <li key={h} className="flex items-center gap-2 text-xs text-slate-700">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0097A7]" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 border-t border-slate-100 pt-4">
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {course.modes.map((m) => (
-                      <span
-                        key={m}
-                        className="rounded-md bg-pink-50 px-2 py-0.5 text-[11px] font-semibold text-[#BE185D]"
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    onClick={() => onOpenDemo({ goal: course.title })}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-2 text-xs font-bold text-[#007A88] hover:bg-[#0097A7] hover:text-white transition cursor-pointer"
-                  >
-                    Request Free Demo for This Course <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </TiltMotionCard>
-            ))}
           </div>
         </div>
       </section>
